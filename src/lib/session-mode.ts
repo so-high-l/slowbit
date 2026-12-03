@@ -32,6 +32,7 @@ const focusSceneOrder: VisualId[] = [
   "japaneseCafe",
   "trainCarriage",
   "loceanRooftop",
+  "undertow",
   "deepPassage",
   "chromaticDrift",
 ];

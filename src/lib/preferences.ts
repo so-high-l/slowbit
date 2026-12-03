@@ -12,6 +12,7 @@ export const visualIds: VisualId[] = [
   "japaneseCafe",
   "trainCarriage",
   "loceanRooftop",
+  "undertow",
   "focusComingSoon",
   "rain",
   "aurora",

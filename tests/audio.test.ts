@@ -567,7 +567,7 @@ test("missing new ambience stays silent and a late scene download cannot leak th
 });
 
 test("revised presets keep restrained layers and binaural audio off", () => {
-  assert.equal(Object.keys(sceneSoundscapes).length, 23);
+  assert.equal(Object.keys(sceneSoundscapes).length, 24);
   const frequencies = new Set<number>();
   for (const [id, profile] of Object.entries(sceneSoundscapes)) {
     const visual = visuals.find(v => v.id === id)!;

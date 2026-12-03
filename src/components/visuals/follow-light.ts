@@ -5,6 +5,7 @@ type LightStyle = { color: string; x: number; y: number; spread: number; reflect
 
 // One quiet guide, with the color and placement of each scene's own light.
 export const sceneLights: Record<VisualId, LightStyle> = {
+  undertow: { color: "188,186,131", x: 0.52, y: 0.43, spread: 0 },
   focusComingSoon: { color: "192,212,220", x: 0.5, y: 0.5, spread: 0 },
   quietMachine: { color: "221,191,144", x: 0.55, y: 0.48, spread: 0.07 },
   nightDrive: { color: "245,181,110", x: 0.5, y: 0.48, spread: 0 },

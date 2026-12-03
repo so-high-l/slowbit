@@ -1,5 +1,90 @@
 @import "tailwindcss";
 
+.release-announcement {
+  position: fixed;
+  inset: 0;
+  width: min(440px, calc(100% - 32px));
+  max-height: calc(100svh - 32px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid #ffffff1a;
+  border-radius: 16px;
+  background: #151d21;
+  color: #e8eeeb;
+}
+
+.release-announcement::backdrop {
+  background: #070c10bd;
+  backdrop-filter: blur(8px);
+}
+
+.release-announcement-content {
+  position: relative;
+  padding: 36px 32px 28px;
+}
+
+.release-announcement-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: transparent;
+  color: #aebbb9;
+}
+
+.release-announcement h2 {
+  padding-right: 22px;
+  font: 34px/1.15 var(--serif);
+  letter-spacing: -0.8px;
+}
+
+.release-announcement p {
+  margin-top: 16px;
+  color: #b1bebb;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.release-announcement-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 28px;
+}
+
+.release-announcement-try {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: #c8dfcf;
+  color: #15251d;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.release-announcement-dismiss {
+  min-height: 44px;
+  padding: 10px 8px;
+  background: transparent;
+  color: #b1bebb;
+  font-size: 14px;
+}
+
+@media (max-width: 480px) {
+  .release-announcement-content { padding: 34px 24px 24px; }
+  .release-announcement h2 { font-size: 30px; }
+}
+
 :root {
   --bg: #0b1115;
   --surface: #151d21;

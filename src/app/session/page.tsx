@@ -491,7 +491,9 @@ function Session() {
               style={{ pointerEvents: visible || !exploring ? "auto" : "none" }}
               aria-pressed={exploring}
               aria-keyshortcuts="Z"
-              data-tooltip={visualId === "vinyl"
+              data-tooltip={visualId === "undertow"
+                ? exploring ? "Raise the curtains · Z" : "Lower the curtains · Z"
+                : visualId === "vinyl"
                 ? exploring ? "Fade out the piano · Z" : "Fade in the piano · Z"
                 : visualId === "quietMachine"
                   ? exploring ? "Return to the full mechanism · Z" : "Zoom into the main circle · Z"
@@ -505,7 +507,9 @@ function Session() {
               onClick={() => setExploring((v) => !v)}
             >
               <Orbit size={13} />
-              {visualId === "quietMachine"
+              {visualId === "undertow"
+                ? exploring ? "Raise the curtains" : "Lower the curtains"
+                : visualId === "quietMachine"
                 ? exploring ? "Return to the full mechanism" : "Look inside the mechanism"
                 : visualId === "nightDrive"
                   ? exploring ? "Return to the quiet cabin" : "Tune into the night"

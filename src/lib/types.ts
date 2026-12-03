@@ -10,6 +10,7 @@ export type VisualId =
   | "japaneseCafe"
   | "trainCarriage"
   | "loceanRooftop"
+  | "undertow"
   | "focusComingSoon"
   | "rain"
   | "aurora"

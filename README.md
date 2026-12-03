@@ -82,6 +82,10 @@ Some soundscapes require the separately hosted audio assets. The bucket must all
 
 Audio and visual asset licensing is documented in [ASSET_LICENSES.md](ASSET_LICENSES.md).
 
+### Release announcements
+
+The landing page shows the latest announcement from `src/data/releases.ts` once per browser, after entering fullscreen. Update its `id`, title, description and optional scene action when shipping something new. Keep the ID unchanged for ordinary fixes so visitors do not see the same update again; set `currentRelease` to `null` to disable it. Seen announcements are saved independently of analytics consent. The scene action keeps the visitor's saved timer, volume and sound settings.
+
 ### Build and test
 
 ```bash

@@ -9,6 +9,7 @@ import {
   lofiTrackFiles,
   nightDriveTrackFiles,
   readingRoomTrackFiles,
+  undertowTrackFiles,
 } from "../src/lib/focus-music.ts";
 
 test("music credits include the requested artists with tracks, scenes, and public links", () => {
@@ -43,6 +44,7 @@ test("credit entries do not expose licensing status or private contact details",
 
 test("every active playlist track has a public music-credit entry", () => {
   const expectedCounts = new Map<string, number>([
+    ["Undertow", undertowTrackFiles.length],
     ["Sunlit Wall", focusTrackFiles.length],
     ["Quiet Machine", lofiTrackFiles.length],
     ["Night Drive", nightDriveTrackFiles.length],

@@ -1,3 +1,20 @@
+/** CC0 recordings uploaded by the owner to R2; see the Undertow section in ASSET_LICENSES.md. */
+export const undertowTrackFiles = [
+  "HoliznaCC0 - Lost In The City.mp3",
+  "HoliznaCC0 - Retro Synths.mp3",
+  "HoliznaCC0 - Saturn.mp3",
+  "HoliznaCC0 - Back In The 80s.mp3",
+  "HoliznaCC0 - Drama.mp3",
+  "HoliznaCC0 - Lost In Your Eyes.mp3",
+  "HoliznaCC0 - Night Life.mp3",
+  "HoliznaCC0 - Retro Soundtrack.mp3",
+  "HoliznaCC0 - We used To Dance.mp3",
+  "Loyalty Freak Music - Once more with you.mp3",
+];
+export function undertowTrackUrls(base: string) {
+  return base ? undertowTrackFiles.map(file => `${base.replace(/\/+$/, "")}/audio/focus/undertow/${encodeURIComponent(file)}`) : [];
+}
+
 export const focusTrackFiles = [
   "HoliznaCC0 - Drifting Piano.mp3",
   "Ondrosik - Whispered.mp3",
