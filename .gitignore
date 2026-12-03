@@ -9,3 +9,6 @@ dist
 .wrangler
 .dev.vars
 .DS_Store
+
+# Local scene drafts and saved alternatives; never publish these.
+/.local-scenes/

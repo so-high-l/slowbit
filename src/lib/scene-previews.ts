@@ -18,6 +18,7 @@ export const scenePreviewThemes: Record<VisualId, ScenePreviewTheme> = {
   japaneseCafe: { icon: "coffee", accent: "#d9b782", surface: "#29241e" },
   trainCarriage: { icon: "train", accent: "#bfa988", surface: "#26231f" },
   loceanRooftop: { icon: "waves", accent: "#ee9e74", surface: "#2b2024" },
+  undertow: { icon: "disc", accent: "#d9bd94", surface: "#29252b" },
   focusComingSoon: { icon: "construction", accent: "#9aa9a8", surface: "#202627" },
   rain: { icon: "rain", accent: "#96bdcc", surface: "#1b2930" },
   aurora: { icon: "sparkles", accent: "#9bcbb8", surface: "#1d2928" },

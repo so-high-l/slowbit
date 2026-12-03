@@ -19,6 +19,7 @@ export function soundLabel(scene: VisualId, id: SoundId, fallback: string): stri
   if (id === "lofi" && scene === "trainCarriage") return "Carriage Lo-fi Radio";
   if (id === "lofi" && scene === "chromaticDrift") return "777 Hz + ambience";
   if (id === "lofi" && scene === "loceanRooftop") return "L’océan Radio";
+  if (id === "lofi" && scene === "undertow") return "Undertow Radio";
   if (id === "ambience") return sceneSoundscapes[scene]?.ambience?.name ?? fallback;
   if (id === "texture") return sceneSoundscapes[scene]?.texture?.name ?? fallback;
   if (id === "textureTone") return scene === "clouds" ? "Air harmonics" : "Low hum";

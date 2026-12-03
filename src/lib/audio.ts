@@ -1,4 +1,4 @@
-import { chromaticDriftTrackUrls, FocusPlaylist, focusTrackUrls, japaneseCafeTrackUrls, loceanTrackUrls, lofiTrackUrls, nightDriveTrackUrls, readingRoomTrackUrls, trainCarriageTrackUrls } from "./focus-music.ts";
+import { undertowTrackUrls, chromaticDriftTrackUrls, FocusPlaylist, focusTrackUrls, japaneseCafeTrackUrls, loceanTrackUrls, lofiTrackUrls, nightDriveTrackUrls, readingRoomTrackUrls, trainCarriageTrackUrls } from "./focus-music.ts";
 import type { SoundId, VisualId, SessionMode } from "./types";
 import { recordingProfile, type RecordedChannel, type RecordingProfile } from "./audio-profiles.ts";
 import { sceneSoundscapes } from "./scene-soundscapes.ts";
@@ -42,6 +42,7 @@ export class AmbientEngine {
   private trainCarriageLofi?: FocusPlaylist;
   private chromaticDriftAmbient?: FocusPlaylist;
   private loceanRadio?: FocusPlaylist;
+  private undertowRadio?: FocusPlaylist;
   private synthesis?: SceneSynthesis;
   private curtain = false;
   private pondEnabled = false;
@@ -443,6 +444,7 @@ export class AmbientEngine {
     this.trainCarriageLofi?.update(false, false, 0);
     this.chromaticDriftAmbient?.update(false, false, 0);
     this.loceanRadio?.update(false, false, 0);
+    this.undertowRadio?.update(false, false, 0);
     this.synthesis?.stop();
     this.pondEnabled = false;
     this.stopDrops();
@@ -523,6 +525,14 @@ export class AmbientEngine {
       }
     }
     this.loceanRadio?.update(loceanRadioEnabled, audible, volumes.lofi ?? 0, transition);
+    const undertowEnabled = mode === "focus" && soundscape?.playlist === "undertowRadio";
+    if (undertowEnabled && audible && volumes.lofi > 0 && !this.undertowRadio && this.context.state === "running") {
+      const urls = undertowTrackUrls(ASSET_URL);
+      if (urls.length) {
+        try { this.undertowRadio = new FocusPlaylist(this.context, this.master, urls, undefined, track => this.publishNowPlaying("Undertow Radio", track)); } catch { /* The visual remains available if media nodes are unsupported. */ }
+      }
+    }
+    this.undertowRadio?.update(undertowEnabled, audible, volumes.lofi ?? 0, transition);
     this.pondEnabled = scene === "pond" && audible && volumes.pondDrops > 0;
     if (!this.pondEnabled) this.stopDrops();
     else void this.preparePondDrop();
@@ -569,6 +579,7 @@ export class AmbientEngine {
     this.trainCarriageLofi?.close();
     this.chromaticDriftAmbient?.close();
     this.loceanRadio?.close();
+    this.undertowRadio?.close();
     this.synthesis?.close();
     this.pondEnabled = false;
     this.stopDrops();

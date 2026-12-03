@@ -46,6 +46,7 @@ export const visuals: Visual[] = [
   { id: "japaneseCafe", name: "Japanese Corner Café", subtitle: "A warm cup. A quiet corner. One thing at a time.", tags: ["Focus", "Café", "Pixel art", "Lo-fi"], modes: ["focus"], recommendedMoods: [], defaultSounds: sceneSoundscapes.japaneseCafe!.mix },
   { id: "trainCarriage", name: "Train Carriage", subtitle: "One long track. One quiet thought at a time.", tags: ["Focus", "Train", "Night", "Lo-fi"], modes: ["focus"], recommendedMoods: [], defaultSounds: sceneSoundscapes.trainCarriage!.mix },
   { id: "loceanRooftop", name: "L’océan", subtitle: "Atlantic light. One quiet task ahead.", tags: ["Focus", "Atlantic", "Ocean", "Sunset"], modes: ["focus"], recommendedMoods: [], defaultSounds: sceneSoundscapes.loceanRooftop!.mix },
+  { id: "undertow", name: "Undertow", subtitle: "A little more pulse. A little further in.", tags: ["Focus", "Electronic", "Groove", "Study"], modes: ["focus"], recommendedMoods: [], defaultSounds: sceneSoundscapes.undertow!.mix },
   { id: "focusComingSoon", name: "More focus scenes", subtitle: "Coming soon.", tags: ["Focus", "Coming soon"], modes: ["focus"], recommendedMoods: [], defaultSounds: {} },
   {
     id: "rain",

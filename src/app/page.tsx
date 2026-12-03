@@ -9,6 +9,8 @@ import { ArrowRight, Check, Moon, Crosshair, Search, X } from "lucide-react";
 import MoodAtmosphere from "@/components/checkin/MoodAtmosphere";
 import SiteHeader from "@/components/SiteHeader";
 import ScenePreview from "@/components/ScenePreview";
+import ReleaseAnnouncement from "@/components/ReleaseAnnouncement";
+import { currentRelease, type ReleaseAnnouncement as Announcement } from "@/data/releases";
 import { visuals } from "@/data/catalog";
 import { usePreferences } from "@/hooks/usePreferences";
 import { useAudioMixer } from "@/hooks/useAudioMixer";
@@ -127,6 +129,7 @@ export default function Home() {
     if (entered || !ready) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key.toLowerCase() !== "f" || event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (document.querySelector("dialog[open]")) return;
       if ((event.target as HTMLElement).closest('input, textarea, select, [contenteditable="true"]')) return;
       event.preventDefault();
       void enter();
@@ -193,6 +196,25 @@ export default function Home() {
     if (!visual || !selectedMode) return;
     updateImmediately({ focusMood, mode: selectedMode, lastMood: mood, lastVisual: visual.id, defaultSessionDuration: duration });
     audio.prepareSession({ mode: selectedMode, mood: selectedMode === "focus" ? focusMood : mood, duration, pace, opening: selectedMode === "focus" ? ["You’re here to focus.", "You chose " + visual.name.toLowerCase() + ".", "Settle in. Change anything as you go."] : useMoodMix ? [...profile.opening] : [profile.opening[0], "You chose " + visual.name.toLowerCase() + ".", "We’ll start there. You can change anything as you go."] });
+    router.push("/session/");
+  }
+  function tryReleaseScene(action: NonNullable<Announcement["action"]>) {
+    const target = visuals.find(item => item.id === action.scene);
+    if (!target) return;
+    updateImmediately({
+      mode: action.mode,
+      lastVisual: action.scene,
+      hiddenVisuals: p.hiddenVisuals.filter(id => id !== action.scene),
+    });
+    // Unlock audio in the click gesture, just as the usual landing entry does.
+    void audio.start();
+    audio.prepareSession({
+      mode: action.mode,
+      mood: action.mode === "focus" ? p.focusMood ?? "fresh" : p.lastMood ?? "fried",
+      duration: p.defaultSessionDuration,
+      pace: 1,
+      opening: [action.mode === "focus" ? "You’re here to focus." : "A little room to unwind.", `Settle into ${target.name}.`, "Make yourself at home."],
+    });
     router.push("/session/");
   }
   return (
@@ -298,6 +320,7 @@ export default function Home() {
           {recommendedVisual && <button className="scene-picker-reset" onClick={() => { if (scene !== recommended) analytics.sceneSelected(recommendedVisual, selectedMode ?? "unwind", visual, "mood_recommendation"); setCustomScene(null); setChoosingScene(false); }}>Suggested for {recommendationLabel}: {recommendedVisual.name}</button>}
         </div>
       </dialog>
+      <ReleaseAnnouncement release={currentRelease} ready={assetsReady && entered && fullscreen.fullscreen} onTry={tryReleaseScene} />
       <footer className="landing-legal-footer"><Link href="/credits/">Music Credits</Link><span aria-hidden="true">·</span><Link href="/privacy/">Privacy</Link></footer>
     </main>
   );

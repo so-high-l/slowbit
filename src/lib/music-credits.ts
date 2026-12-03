@@ -31,9 +31,15 @@ const holiznaTracks = [
   "Shut up, or shut in", "Small Towns Smaller Lives",
 ];
 
+const undertowHoliznaTracks = [
+  "Lost In The City", "Retro Synths", "Saturn", "Back In The 80s", "Drama",
+  "Lost In Your Eyes", "Night Life", "Retro Soundtrack", "We Used To Dance",
+];
+
 export const musicCredits: MusicCredit[] = [
   { artist: "Ondrosik", tracks: inScenes(["Sunlit Wall"], ondrosikTracks), href: "https://ondrosik.sk/music/" },
-  { artist: "HoliznaCC0", tracks: [...inScenes(["Sunlit Wall"], [holiznaTracks[0]]), ...inScenes(["Japanese Corner Café", "Train Carriage"], holiznaTracks.slice(1))], href: "https://freemusicarchive.org/music/holiznacc0/" },
+  { artist: "HoliznaCC0", tracks: [...inScenes(["Sunlit Wall"], [holiznaTracks[0]]), ...inScenes(["Japanese Corner Café", "Train Carriage"], holiznaTracks.slice(1)), ...inScenes(["Undertow"], undertowHoliznaTracks)], href: "https://freemusicarchive.org/music/holiznacc0/" },
+  { artist: "Loyalty Freak Music", tracks: inScenes(["Undertow"], ["Once More With You"]), href: "https://freemusicarchive.org/music/Loyalty_Freak_Music/" },
   { artist: "ZephiraMusic", tracks: inScenes(["Quiet Machine", "Train Carriage"], ["Lofi Background"]), href: "https://pixabay.com/users/zephiramusic-54643547/" },
   { artist: "SerenoMusic", tracks: inScenes(["Quiet Machine", "Train Carriage"], ["Abstract Chill"]), href: "https://pixabay.com/users/serenomusic-57694013/" },
   { artist: "HoggyArt", tracks: inScenes(["Chromatic Drift"], ["777 Hz Higher Angelic Frequencies"]), href: "https://pixabay.com/users/hoggyart-4203169/" },

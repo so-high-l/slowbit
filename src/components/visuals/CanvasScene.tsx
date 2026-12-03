@@ -30,6 +30,7 @@ import { paintFlowingThread } from "./FlowingThread";
 import { paintRibbonTunnel } from "./InfiniteRibbonTunnel";
 import { paintDeepPassage } from "./DeepPassage";
 import { paintMagneticField } from "./MagneticField";
+import { paintUndertow } from "./Undertow";
 import { paintFollowLight } from "./follow-light";
 import { advanceDepth } from "./depth";
 import { paintMorningLattice } from "./MorningLattice";
@@ -38,6 +39,7 @@ import { advanceOrbitMotion, createOrbitMotion } from "./orbit-motion";
 type CanvasVisualId = Exclude<VisualId, "chromaticDrift" | "japaneseCafe" | "loceanRooftop">;
 
 const painters = {
+  undertow: paintUndertow,
   focusComingSoon: paintFocusComingSoon,
   quietMachine: paintQuietMachine,
   nightDrive: ({ ctx, w, h, t, focus, reducedMotion }) =>
@@ -205,7 +207,7 @@ export default function CanvasScene({
         if (kind === "drift")
           for (const point of particles)
             point.y = (point.y - dt * point.s * 0.005 * (1 - focus) + 1) % 1;
-      } else if (reduced || kind === "morningLattice") {
+      } else if (reduced || kind === "morningLattice" || kind === "undertow") {
         focus = active.current ? 1 : 0;
       }
       dirty.current = false;
@@ -224,7 +226,7 @@ export default function CanvasScene({
       else painters[kind]({ ctx, w, h, t, particles, focus, reducedMotion: reduced });
       ctx.restore();
       // Deep Blue draws its guide inside the water, sharing the camera depth.
-      if (kind !== "morningLattice" && kind !== "jelly" && kind !== "quietMachine" && kind !== "nightDrive" && kind !== "readingRoom" && kind !== "deepPassage" && kind !== "focusComingSoon") paintFollowLight(ctx, kind, w, h, t, focus, reduced);
+      if (kind !== "undertow" && kind !== "morningLattice" && kind !== "jelly" && kind !== "quietMachine" && kind !== "nightDrive" && kind !== "readingRoom" && kind !== "deepPassage" && kind !== "focusComingSoon") paintFollowLight(ctx, kind, w, h, t, focus, reduced);
     };
     frame = requestAnimationFrame(draw);
     return () => {
